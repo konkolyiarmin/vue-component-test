@@ -2,21 +2,32 @@
 import type { Konyv } from '@/types/konyv'
 
 // TODO 1: deklaráld a konyv propot (típusa: Konyv)
+const props = defineProps<{
+  konyv: Konyv
+}>()
 
 // TODO 2: deklaráld a visszahozta eseményt (paramétere: a könyv id-ja, number)
+const emit = defineEmits<{
+  (e: 'visszahozta', id: number): void
+}>()
+
+function visszahoz(id: number) {
+  emit("visszahozta", id)
+}
+
 </script>
 
 <template>
   <li class="elem">
     <div class="adatok">
       <!-- TODO 3: a mintaszövegek helyett a kapott könyv adatai jelenjenek meg -->
-      <span class="cim">Könyv címe</span>
-      <span class="szerzo">Szerző neve</span>
-      <span class="hatarido">Határidő: ÉÉÉÉ-HH-NN</span>
+      <span class="cim">{{ konyv.cim }}</span>
+      <span class="szerzo">{{ konyv.szerzo }}</span>
+      <span class="hatarido">Határidő: {{konyv.hatarido}}</span>
     </div>
 
     <!-- TODO 3: kattintásra küldd el a visszahozta eseményt a könyv id-jával -->
-    <button class="gomb">Visszahoztam</button>
+    <button class="gomb" @click="visszahoz(konyv.id)">Visszahoztam</button>
   </li>
 </template>
 

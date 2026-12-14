@@ -14,6 +14,7 @@ const konyvek = ref<Konyv[]>([
 // Visszahozott könyv törlése a listából
 function visszahoz(id: number) {
   // TODO 7: töröld a konyvek tömbből azt a könyvet, amelynek az id-ja megegyezik a kapott id-val
+  konyvek.value = konyvek.value.filter(k => k.id !== id)
 }
 </script>
 
@@ -23,7 +24,7 @@ function visszahoz(id: number) {
 
     <!-- TODO 8: add át a konyvek tömböt a KonyvLista komponensnek,
                  és a visszahozta eseményre hívd meg a visszahoz függvényt -->
-    <KonyvLista />
+    <KonyvLista :konyv-lista="konyvek" @visszahozta="visszahoz"/>
   </main>
 </template>
 
